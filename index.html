@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COURTSIDE — Эксклюзивные баскетбольные кроссовки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0d0d0d;--bg-elevated:#1a1a1a;--bg-card:#161616;--text:#f5f5f5;--text-muted:#9a9a9a;--accent:#ff5a1f;--accent-hover:#ff7a45;--border:#2a2a2a;--radius:14px;--transition:.25s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(13,13,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:28px}
+.nav__link{font-weight:600;font-size:.95rem;color:var(--text-muted);transition:color var(--transition)}
+.nav__link:hover{color:var(--accent)}
+.cart-btn{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);transition:all var(--transition)}
+.cart-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cart-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;background:var(--accent);color:#000;border-radius:10px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat}
+.hero__overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.6) 100%)}
+.hero__content{position:relative;z-index:1;padding-top:70px}
+.hero__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,7rem);line-height:.95;letter-spacing:2px;margin-bottom:20px}
+.hero__subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text-muted);max-width:520px;margin-bottom:36px}
+.btn{display:inline-block;padding:16px 38px;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:1px;border-radius:50px;transition:all var(--transition)}
+.btn--accent{background:var(--accent);color:#000}
+.btn--accent:hover{background:var(--accent-hover);transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,90,31,.35)}
+.btn--full{width:100%;margin-top:20px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:1.5px;margin-bottom:40px}
+.catalog{padding:100px 0}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.product-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.55);border-color:var(--accent)}
+.product-card__img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#222}
+.product-card__body{padding:18px 20px 20px}
+.product-card__name{font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.product-card__price{color:var(--accent);font-weight:700;font-size:1.15rem;margin-bottom:16px}
+.product-card__btn{width:100%;padding:12px;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.5px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);transition:all var(--transition)}
+.product-card__btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.about{padding:100px 0;background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about__text{max-width:720px;color:var(--text-muted);font-size:1.1rem;margin-bottom:36px}
+.about__features{display:flex;flex-wrap:wrap;gap:20px}
+.feature{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:50px;padding:12px 22px;font-weight:600;font-size:.95rem}
+.feature__icon{color:var(--accent);font-weight:900}
+.footer{padding:50px 0}
+.footer__inner{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.footer__socials{display:flex;gap:24px}
+.footer__social{color:var(--text-muted);font-weight:600;transition:color var(--transition)}
+.footer__social:hover{color:var(--accent)}
+.footer__copy{color:var(--text-muted);font-size:.85rem}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity var(--transition),visibility var(--transition)}
+.modal.active{opacity:1;visibility:visible}
+.modal__overlay{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.modal__content{position:relative;z-index:1;background:var(--bg-elevated);border:1px solid var(--border);border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:32px;transform:translateY(20px) scale(.98);transition:transform var(--transition)}
+.modal.active .modal__content{transform:translateY(0) scale(1)}
+.modal__content--cart{max-width:560px}
+.modal__close{position:absolute;top:16px;right:20px;font-size:2rem;line-height:1;color:var(--text-muted);transition:color var(--transition)}
+.modal__close:hover{color:var(--accent)}
+.modal__title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;margin-bottom:24px}
+.modal__product-body img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);margin-bottom:22px}
+.modal__product-name{font-size:1.4rem;font-weight:700;margin-bottom:8px}
+.modal__product-price{color:var(--accent);font-weight:700;font-size:1.3rem;margin-bottom:16px}
+.modal__product-desc{color:var(--text-muted);margin-bottom:20px}
+.modal__sizes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.size-btn{min-width:52px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);font-weight:600;transition:all var(--transition)}
+.size-btn:hover,.size-btn.selected{border-color:var(--accent);background:var(--accent);color:#000}
+.cart-items{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.cart-item{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px}
+.cart-item__img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.cart-item__info{flex:1;min-width:0}
+.cart-item__name{font-weight:700;font-size:.95rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item__meta{font-size:.8rem;color:var(--text-muted)}
+.cart-item__price{font-weight:700;color:var(--accent);white-space:nowrap}
+.cart-item__remove{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-elevated);color:var(--text-muted);font-size:1.1rem;transition:all var(--transition)}
+.cart-item__remove:hover{background:#ff3b30;color:#fff}
+.cart-empty{text-align:center;color:var(--text-muted);padding:30px 0}
+.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;padding-top:18px;border-top:1px solid var(--border)}
+.cart-total span:last-child{color:var(--accent)}
+@media(max-width:768px){.nav{display:none}.hero__title{letter-spacing:1px}.catalog,.about{padding:70px 0}.products-grid{grid-template-columns:1fr}.modal__content{padding:24px;border-radius:16px}.btn{padding:14px 28px}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="container header__inner">
+<a href="#" class="logo">COURTSIDE<span>.</span></a>
+<nav class="nav">
+<a href="#catalog" class="nav__link">Каталог</a>
+<a href="#about" class="nav__link">О нас</a>
+</nav>
+<button class="cart-btn" id="cartBtn" aria-label="Открыть корзину">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero__overlay"></div>
+<div class="container hero__content">
+<h1 class="hero__title">Твоя игра.<br />Твой стиль.</h1>
+<p class="hero__subtitle">Эксклюзивные баскетбольные кроссовки для тех, кто не играет по правилам.</p>
+<a href="#catalog" class="btn btn--accent">Смотреть дроп</a>
+</div>
+</section>
+
+<section class="catalog" id="catalog">
+<div class="container">
+<h2 class="section-title">Свежий дроп</h2>
+<div class="products-grid" id="productsGrid"></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about__inner">
+<h2 class="section-title">Почему нам доверяют</h2>
+<p class="about__text">Мы не просто перепродаём кроссовки. Каждая пара проходит проверку на подлинность, а поставщики — только проверенные дистрибьюторы с историей. Ты получаешь эксклюзив, в котором уверен на 100%. Без подделок, без сюрпризов.</p>
+<div class="about__features">
+<div class="feature"><span class="feature__icon">✓</span><span>Проверка каждой пары</span></div>
+<div class="feature"><span class="feature__icon">✓</span><span>Только проверенные поставщики</span></div>
+<div class="feature"><span class="feature__icon">✓</span><span>Быстрая доставка</span></div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container footer__inner">
+<a href="#" class="logo">COURTSIDE<span>.</span></a>
+<div class="footer__socials">
+<a href="#" class="footer__social">Instagram</a>
+<a href="#" class="footer__social">TikTok</a>
+<a href="#" class="footer__social">Telegram</a>
+</div>
+<p class="footer__copy">© 2025 COURTSIDE. Все права защищены.</p>
+</div>
+</footer>
+
+<div class="modal" id="productModal">
+<div class="modal__overlay" data-close></div>
+<div class="modal__content modal__content--product">
+<button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+<div class="modal__product-body" id="modalProductBody"></div>
+</div>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="modal__overlay" data-close></div>
+<div class="modal__content modal__content--cart">
+<button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+<h3 class="modal__title">Твоя корзина</h3>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+<button class="btn btn--accent btn--full" id="checkoutBtn">Оформить заказ</button>
+</div>
+</div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:'Air Court Zenith',price:18990,image:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80',description:'Высокопрофильная модель с амортизацией нового поколения. Для тех, кто играет на взлёте.',sizes:[40,41,42,43,44,45]},
+{id:2,name:'Street Dunk Low',price:15490,image:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',description:'Классика стритстайла с баскетбольным характером. Лёгкие, дерзкие, универсальные.',sizes:[39,40,41,42,43,44]},
+{id:3,name:'Hyperdrive X',price:21990,image:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',description:'Флагманская модель для паркета. Реактивная подошва и жёсткая фиксация пятки.',sizes:[41,42,43,44,45,46]},
+{id:4,name:'Retro Flight 88',price:17490,image:'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',description:'Ретро-силуэт с современной технологией. Дань уважения легендам площадки.',sizes:[40,41,42,43,44]},
+{id:5,name:'Volt Runner Pro',price:19990,image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',description:'Неоновый акцент и максимальная энергоотдача. Для тех, кто хочет выделяться.',sizes:[39,40,41,42,43,44,45]},
+{id:6,name:'Cement Court Mid',price:16490,image:'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80',description:'Среднепрофильная модель для асфальта. Усиленная подошва и агрессивный дизайн.',sizes:[40,41,42,43,44,45]},
+{id:7,name:'Skyline Elite',price:23990,image:'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80',description:'Топовая модель для соревнований. Карбоновая пластина и идеальный контроль.',sizes:[41,42,43,44,45,46,47]},
+{id:8,name:'Blacktop Legend',price:14990,image:'https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=600&q=80',description:'Легендарный силуэт для уличных баталий. Прочный, дерзкий, узнаваемый.',sizes:[39,40,41,42,43,44]}
+];
+let cart=loadCart();
+function loadCart(){try{return JSON.parse(localStorage.getItem('courtside_cart'))||[]}catch(e){return[]}}
+function saveCart(){localStorage.setItem('courtside_cart',JSON.stringify(cart))}
+function formatPrice(v){return v.toLocaleString('ru-RU')+' ₽'}
+function getProduct(id){return PRODUCTS.find(p=>p.id===id)}
+function getCartTotal(){return cart.reduce((s,i)=>{const p=getProduct(i.id);return s+(p?p.price*i.quantity:0)},0)}
+function getCartCount(){return cart.reduce((s,i)=>s+i.quantity,0)}
+
+function renderProducts(){const grid=document.getElementById('productsGrid');grid.innerHTML='';PRODUCTS.forEach(product=>{const card=document.createElement('div');card.className='product-card';card.dataset.id=product.id;card.innerHTML=`<img class="product-card__img" src="${product.image}" alt="${product.name}" loading="lazy" /><div class="product-card__body"><h3 class="product-card__name">${product.name}</h3><p class="product-card__price">${formatPrice(product.price)}</p><button class="product-card__btn" data-add="${product.id}">В корзину</button></div>`;card.addEventListener('click',e=>{if(e.target.closest('[data-add]'))return;openProductModal(product.id)});grid.appendChild(card)})}
+
+const productModal=document.getElementById('productModal');const modalProductBody=document.getElementById('modalProductBody');
+function openProductModal(id){const product=getProduct(id);if(!product)return;modalProductBody.innerHTML=`<img src="${product.image}" alt="${product.name}" /><h3 class="modal__product-name">${product.name}</h3><p class="modal__product-price">${formatPrice(product.price)}</p><p class="modal__product-desc">${product.description}</p><div class="modal__sizes" id="sizeList">${product.sizes.map(s=>`<button class="size-btn" data-size="${s}">${s}</button>`).join('')}</div><button class="btn btn--accent btn--full" id="modalAddBtn" disabled>Выбери размер</button>`;const sizeButtons=modalProductBody.querySelectorAll('.size-btn');const addBtn=modalProductBody.querySelector('#modalAddBtn');let selectedSize=null;sizeButtons.forEach(btn=>{btn.addEventListener('click',()=>{sizeButtons.forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selectedSize=Number(btn.dataset.size);addBtn.disabled=false;addBtn.textContent='Добавить в корзину'})});addBtn.addEventListener('click',()=>{if(!selectedSize)return;addToCart(product.id,selectedSize);closeModal(productModal)});openModal(productModal)}
+
+const cartModal=document.getElementById('cartModal');const cartItemsEl=document.getElementById('cartItems');const cartTotalEl=document.getElementById('cartTotal');const cartCountEl=document.getElementById('cartCount');
+function addToCart(productId,size){const existing=cart.find(i=>i.id===productId&&i.size===size);if(existing){existing.quantity+=1}else{cart.push({id:productId,size,quantity:1})}saveCart();updateCartUI()}
+function removeFromCart(index){cart.splice(index,1);saveCart();updateCartUI()}
+function updateCartUI(){cartCountEl.textContent=getCartCount();if(cart.length===0){cartItemsEl.innerHTML='<p class="cart-empty">Пока пусто. Выбери свою пару.</p>'}else{cartItemsEl.innerHTML=cart.map((item,index)=>{const product=getProduct(item.id);if(!product)return'';return`<div class="cart-item"><img class="cart-item__img" src="${product.image}" alt="${product.name}" /><div class="cart-item__info"><p class="cart-item__name">${product.name}</p><p class="cart-item__meta">Размер: ${item.size} · Кол-во: ${item.quantity}</p></div><span class="cart-item__price">${formatPrice(product.price*item.quantity)}</span><button class="cart-item__remove" data-remove="${index}" aria-label="Удалить">&times;</button></div>`}).join('')}cartTotalEl.textContent=formatPrice(getCartTotal())}
+cartItemsEl.addEventListener('click',e=>{const removeBtn=e.target.closest('[data-remove]');if(removeBtn){removeFromCart(Number(removeBtn.dataset.remove))}});
+
+function openModal(modal){modal.classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(modal){modal.classList.remove('active');document.body.style.overflow=''}
+document.querySelectorAll('.modal').forEach(modal=>{modal.addEventListener('click',e=>{if(e.target.hasAttribute('data-close')||e.target.classList.contains('modal__overlay')){closeModal(modal)}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.active').forEach(closeModal)}});
+document.getElementById('cartBtn').addEventListener('click',()=>{updateCartUI();openModal(cartModal)});
+document.getElementById('checkoutBtn').addEventListener('click',()=>{if(cart.length===0){alert('Корзина пуста. Добавь кроссовки перед оформлением.');return}alert(`Заказ на сумму ${formatPrice(getCartTotal())} оформлен! (это демо)`);cart=[];saveCart();updateCartUI();closeModal(cartModal)});
+document.getElementById('productsGrid').addEventListener('click',e=>{const addBtn=e.target.closest('[data-add]');if(!addBtn)return;const productId=Number(addBtn.dataset.add);const product=getProduct(productId);if(product&&product.sizes.length>1){openProductModal(productId)}else{addToCart(productId,product.sizes[0])}});
+function init(){renderProducts();updateCartUI()}
+init();
+</script>
+</body>
+</html>
